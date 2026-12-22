@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BelajarPas — Kuis Gaya Belajar</title>
+    <meta
+      name="description"
+      content="Kuis singkat 8 pertanyaan untuk mengenali kecenderungan gaya belajar visual, auditori, atau kinestetik. Produk digital fiktif untuk latihan, tanpa login dan tanpa penyimpanan data."
+    />
+
+    <!-- Font ramah & modern dengan fallback sistem -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 CSS dari CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+
+    <!-- Stylesheet kustom -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- Header ringkas -->
+    <header class="bp-header">
+      <div class="container d-flex align-items-center justify-content-between gap-2">
+        <button
+          type="button"
+          class="bp-brand"
+          id="brand-home-btn"
+          aria-label="Kembali ke beranda BelajarPas"
+        >
+          <span class="bp-brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M9 10l2 2 4-4" />
+            </svg>
+          </span>
+          <span>BelajarPas</span>
+        </button>
+
+        <span class="bp-demo-pill">Produk Demo</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- =====================================
+           VIEW 1: LANDING PAGE
+           Urutan:
+           1. Judul, subjudul, tombol "Mulai Kuis"
+           2. Masalah yang dialami pelajar
+           3. Manfaat (3 poin)
+           4. Cara kerja (3 langkah)
+           5. Tombol ajakan kedua ke kuis
+           ===================================== -->
+      <div id="view-landing">
+        <!-- 1. Hero -->
+        <section class="bp-section pt-4 pb-5" aria-labelledby="hero-title">
+          <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+              <div class="col-12 col-lg-7">
+                <span class="bp-section-label">Kuis Gaya Belajar • SMA &amp; Mahasiswa</span>
+                <h1 id="hero-title" class="bp-hero-title mb-3">
+                  Kenali cara belajar yang paling pas buat kamu
+                </h1>
+                <p class="bp-hero-subtitle mb-4">
+                  Bingung kenapa materi sudah dibaca berulang kali tapi masih susah nempel?
+                  Ikuti kuis singkat 8 pertanyaan untuk melihat kecenderungan belajar visual,
+                  auditori, atau kinestetikmu—tanpa login dan tanpa ribet.
+                </p>
+
+                <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3">
+                  <button
+                    type="button"
+                    class="btn btn-bp-primary btn-cta-lg w-100 w-sm-auto js-start-quiz"
+                  >
+                    <span>Mulai Kuis</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="small bp-muted mt-3 mb-0">
+                  8 pertanyaan situasi sehari-hari &bull; Tanpa akun &bull; Data tidak disimpan
+                </p>
+              </div>
+
+              <!-- Preview tiga kategori gaya belajar (informatif, tanpa klaim palsu) -->
+              <div class="col-12 col-lg-5">
+                <div class="bp-card p-3 p-sm-4">
+                  <p class="small fw-bold text-uppercase bp-muted bp-preview-label mb-3">
+                    3 kecenderungan yang dilihat
+                  </p>
+                  <div class="bp-preview-stack">
+                    <div class="bp-preview-item bp-preview-item--visual">
+                      <div class="bp-icon-box bp-icon-box--sm bp-icon-blue mb-0" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="bp-preview-title">Visual</p>
+                        <p class="bp-preview-desc">Lebih nyaman menangkap lewat bagan, warna, dan catatan rapi.</p>
+                      </div>
+                    </div>
+
+                    <div class="bp-preview-item bp-preview-item--auditori">
+                      <div class="bp-icon-box bp-icon-box--sm bp-icon-teal mb-0" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="bp-preview-title">Auditori</p>
+                        <p class="bp-preview-desc">Lebih enak paham lewat penjelasan lisan, obrolan, atau membaca pelan.</p>
+                      </div>
+                    </div>
+
+                    <div class="bp-preview-item bp-preview-item--kinestetik">
+                      <div class="bp-icon-box bp-icon-box--sm bp-icon-orange mb-0" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M18 11V6a2 2 0 0 0-4 0v4" />
+                          <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                          <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="bp-preview-title">Kinestetik</p>
+                        <p class="bp-preview-desc">Lebih mudah ingat lewat praktik langsung, latihan soal, dan gerakan.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Masalah yang dialami pelajar -->
+        <section class="bp-section bp-band-soft" aria-labelledby="problems-title">
+          <div class="container">
+            <div class="text-center mx-auto mb-4 bp-measure-md">
+              <span class="bp-section-label">Masalah Sehari-hari</span>
+              <h2 id="problems-title" class="bp-section-title">
+                Pernah mengalami ini waktu belajar?
+              </h2>
+              <p class="bp-muted mb-0">
+                Banyak siswa SMA dan mahasiswa sudah berusaha belajar lama, tapi caranya belum tentu terasa cocok.
+              </p>
+            </div>
+
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-md-4">
+                <article class="bp-info-card">
+                  <div class="bp-icon-box bp-icon-amber" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Materi terasa cepat lupa</h3>
+                  <p class="bp-muted mb-0">
+                    Sudah membaca catatan berkali-kali, tapi saat mengerjakan soal malah bingung mengingat intinya.
+                  </p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <article class="bp-info-card">
+                  <div class="bp-icon-box bp-icon-orange" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v4" />
+                      <path d="M12 18v4" />
+                      <path d="M4.93 4.93l2.83 2.83" />
+                      <path d="M16.24 16.24l2.83 2.83" />
+                      <path d="M2 12h4" />
+                      <path d="M18 12h4" />
+                      <path d="M4.93 19.07l2.83-2.83" />
+                      <path d="M16.24 7.76l2.83-2.83" />
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Cepat bosan dengan satu metode</h3>
+                  <p class="bp-muted mb-0">
+                    Menyimak penjelasan panjang kadang bikin pikiran melayang, tapi belum tahu variasi cara yang enak dicoba.
+                  </p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <article class="bp-info-card">
+                  <div class="bp-icon-box bp-icon-blue" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Bingung mulai dari mana</h3>
+                  <p class="bp-muted mb-0">
+                    Terlalu banyak saran belajar di internet, jadi malah habis waktu mencoba satu per satu tanpa arah yang jelas.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Manfaat (3 poin) -->
+        <section class="bp-section" aria-labelledby="benefits-title">
+          <div class="container">
+            <div class="text-center mx-auto mb-4 bp-measure-md">
+              <span class="bp-section-label">Manfaat</span>
+              <h2 id="benefits-title" class="bp-section-title">
+                Apa yang kamu dapat dari kuis ini?
+              </h2>
+              <p class="bp-muted mb-0">
+                Ringkas, jujur, dan langsung bisa dipakai sebagai bahan refleksi cara belajarmu.
+              </p>
+            </div>
+
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-md-4">
+                <article class="bp-info-card">
+                  <div class="bp-icon-box bp-icon-blue" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="20" x2="18" y2="10" />
+                      <line x1="12" y1="20" x2="12" y2="4" />
+                      <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Gambaran preferensi yang jelas</h3>
+                  <p class="bp-muted mb-0">
+                    Lihat kecenderungan belajarmu lengkap dengan skor ketiga gaya—termasuk jika hasilnya campuran.
+                  </p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <article class="bp-info-card">
+                  <div class="bp-icon-box bp-icon-teal" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18h6" />
+                      <path d="M10 22h4" />
+                      <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z" />
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">3 tips praktis siap dicoba</h3>
+                  <p class="bp-muted mb-0">
+                    Dapatkan ide aktivitas belajar sederhana yang bisa langsung dipraktikkan saat tugas atau persiapan ujian.
+                  </p>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <article class="bp-info-card">
+                  <div class="bp-icon-box bp-icon-amber" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-2">Cepat dan tanpa login</h3>
+                  <p class="bp-muted mb-0">
+                    Cukup jawab langsung dari layar HP. Tidak perlu membuat akun, dan tidak ada data yang disimpan.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Cara kerja (3 langkah) -->
+        <section class="bp-section bp-band-soft" aria-labelledby="how-title">
+          <div class="container">
+            <div class="text-center mx-auto mb-4 bp-measure-md">
+              <span class="bp-section-label">Cara Kerja</span>
+              <h2 id="how-title" class="bp-section-title">
+                Cuma 3 langkah sederhana
+              </h2>
+            </div>
+
+            <div class="row g-3 g-md-4">
+              <div class="col-12 col-md-4">
+                <div class="bp-info-card">
+                  <div class="bp-step-num" aria-hidden="true">1</div>
+                  <h3 class="h5 fw-bold mb-2">Jawab 8 pertanyaan</h3>
+                  <p class="bp-muted mb-0">
+                    Pilih jawaban yang paling mendekati kebiasaanmu dalam situasi belajar sehari-hari. Urutan pilihan diacak agar netral.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="bp-info-card">
+                  <div class="bp-step-num bp-step-num--auditori" aria-hidden="true">2</div>
+                  <h3 class="h5 fw-bold mb-2">Isi nama &amp; email (demo)</h3>
+                  <p class="bp-muted mb-0">
+                    Masukkan namamu untuk sapaan di halaman hasil dan email berformat valid. Ini hanya demo, data tidak dikirim.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="bp-info-card">
+                  <div class="bp-step-num bp-step-num--kinestetik" aria-hidden="true">3</div>
+                  <h3 class="h5 fw-bold mb-2">Lihat hasil &amp; tips</h3>
+                  <p class="bp-muted mb-0">
+                    Cek gaya dominan (atau campuran jika skor tertinggi seri), skor ketiga gaya, dan tips belajar yang bisa dicoba.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Tombol ajakan kedua ke kuis -->
+        <section class="bp-section" aria-labelledby="cta-title">
+          <div class="container">
+            <div class="bp-final-cta text-center mx-auto bp-measure-cta">
+              <h2 id="cta-title" class="bp-section-title mb-2">
+                Siap kenali preferensi belajarmu?
+              </h2>
+              <p class="bp-muted mx-auto mb-4 bp-measure-sm">
+                Luangkan sebentar untuk menjawab 8 pertanyaan ringan. Kamu bisa menekan tombol Kembali kapan saja untuk mengubah pilihan.
+              </p>
+              <button
+                type="button"
+                class="btn btn-bp-primary btn-cta-lg w-100 w-sm-auto js-start-quiz"
+              >
+                <span>Mulai Kuis Sekarang</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================
+           VIEW 2: KUIS (1 PERTANYAAN PER LAYAR)
+           ===================================== -->
+      <section id="view-quiz" class="bp-section pt-3 pt-sm-4 d-none" aria-label="Kuis Gaya Belajar">
+        <div class="container">
+          <div class="bp-app-shell">
+            <div class="bp-card p-3 p-sm-4 p-md-5">
+              <!-- Indikator progres -->
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span id="quiz-progress-text" class="fw-bold small text-primary" aria-live="polite">
+                  1 dari 8
+                </span>
+                <span id="quiz-progress-percent" class="small bp-muted fw-semibold">
+                  13%
+                </span>
+              </div>
+              <div class="progress bp-progress-track mb-4" aria-label="Progres kuis">
+                <div
+                  id="quiz-progress-bar"
+                  class="progress-bar bp-progress-fill bp-progress-fill--start"
+                  role="progressbar"
+                  aria-valuenow="1"
+                  aria-valuemin="1"
+                  aria-valuemax="8"
+                ></div>
+              </div>
+
+              <!-- Pertanyaan -->
+              <fieldset class="border-0 p-0 m-0">
+                <legend id="quiz-question" class="bp-question-text mb-4" tabindex="-1">
+                  Pertanyaan akan muncul di sini.
+                </legend>
+                <div id="quiz-options" class="bp-option-list" role="radiogroup" aria-labelledby="quiz-question"></div>
+              </fieldset>
+
+              <p id="quiz-hint" class="small bp-muted mt-3 mb-0" aria-live="polite">
+                Pilih salah satu jawaban dulu untuk melanjutkan.
+              </p>
+
+              <!-- Navigasi Kembali & Lanjut -->
+              <div class="d-flex flex-column-reverse flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2 gap-sm-3 mt-4 pt-3 border-top">
+                <button
+                  type="button"
+                  id="quiz-back-btn"
+                  class="btn btn-bp-outline"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                  </svg>
+                  <span>Kembali</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="quiz-next-btn"
+                  class="btn btn-bp-primary"
+                  disabled
+                >
+                  <span id="quiz-next-label">Lanjut</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           VIEW 3: FORMULIR NAMA & EMAIL
+           ===================================== -->
+      <section id="view-form" class="bp-section pt-3 pt-sm-4 d-none" aria-labelledby="form-title">
+        <div class="container">
+          <div class="bp-app-shell">
+            <div class="bp-card p-3 p-sm-4 p-md-5">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="fw-bold small text-primary">8 dari 8 pertanyaan selesai</span>
+                <span class="small bp-muted fw-semibold">Langkah terakhir</span>
+              </div>
+              <div class="progress bp-progress-track mb-4" aria-hidden="true">
+                <div class="progress-bar bp-progress-fill bp-progress-fill--full"></div>
+              </div>
+
+              <h2 id="form-title" class="h3 fw-bold mb-2" tabindex="-1">
+                Satu langkah lagi sebelum melihat hasil
+              </h2>
+              <p class="bp-muted mb-3">
+                Isi nama panggilan atau nama lengkapmu agar hasil bisa menyapa langsung, lalu masukkan email dengan format yang valid.
+              </p>
+
+              <!-- Keterangan jujur mode demo -->
+              <div class="bp-demo-notice mb-4" role="note">
+                <strong>Catatan demo:</strong> Formulir ini hanya simulasi untuk keperluan latihan.
+                Nama dan email yang kamu isi <strong>tidak disimpan</strong>, <strong>tidak dikirim ke mana pun</strong>,
+                dan akan hilang begitu halaman ini ditutup atau dimuat ulang.
+              </div>
+
+              <form id="user-form" novalidate>
+                <div class="mb-3">
+                  <label for="input-name" class="form-label fw-bold">
+                    Nama <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="input-name"
+                    name="name"
+                    placeholder="Contoh: Dinda Pratama"
+                    autocomplete="off"
+                    required
+                    aria-describedby="name-feedback"
+                  />
+                  <div id="name-feedback" class="invalid-feedback" aria-live="polite">
+                    Nama wajib diisi dulu, ya.
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="input-email" class="form-label fw-bold">
+                    Email <span class="text-danger" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="input-email"
+                    name="email"
+                    placeholder="Contoh: dinda@email.com"
+                    autocomplete="off"
+                    inputmode="email"
+                    required
+                    aria-describedby="email-feedback email-help"
+                  />
+                  <div id="email-help" class="form-text">
+                    Dipakai untuk validasi demo saja—kami tidak mengirim email apa pun.
+                  </div>
+                  <div id="email-feedback" class="invalid-feedback" aria-live="polite">
+                    Format email belum valid. Contoh: nama@email.com
+                  </div>
+                </div>
+
+                <div class="d-flex flex-column-reverse flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2 gap-sm-3 pt-3 border-top">
+                  <button
+                    type="button"
+                    id="form-back-btn"
+                    class="btn btn-bp-outline"
+                  >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5" />
+                      <path d="M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Kembali</span>
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="form-submit-btn"
+                    class="btn btn-bp-primary"
+                  >
+                    <span>Lihat Hasil</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           VIEW 4: HASIL
+           ===================================== -->
+      <section id="view-result" class="bp-section pt-3 pt-sm-4 d-none" aria-labelledby="result-greeting">
+        <div class="container">
+          <div class="bp-app-shell">
+            <div class="bp-card p-3 p-sm-4 p-md-5">
+              <!-- Ringkasan dominan / campuran -->
+              <div id="result-hero" class="bp-result-hero mb-4">
+                <div class="mb-2">
+                  <span id="result-badge" class="bp-style-chip bp-chip-visual">
+                    Kecenderungan Dominan
+                  </span>
+                </div>
+                <h2 id="result-greeting" class="h3 fw-bold mb-2" tabindex="-1">
+                  Halo! Ini gambaran gaya belajarmu
+                </h2>
+                <p id="result-dominant-title" class="h4 fw-bold mb-2"></p>
+                <p id="result-summary" class="mb-0"></p>
+              </div>
+
+              <!-- Skor ketiga gaya -->
+              <div class="mb-4">
+                <h3 class="h5 fw-bold mb-3">Skor dari 8 pertanyaan</h3>
+                <div id="result-scores" class="d-grid gap-3"></div>
+              </div>
+
+              <!-- Tips praktis -->
+              <div class="mb-4">
+                <h3 id="result-tips-heading" class="h5 fw-bold mb-3">3 tips praktis buat kamu</h3>
+                <div id="result-tips-container" class="d-grid gap-3"></div>
+              </div>
+
+              <!-- Disclaimer jujur & ilmiah -->
+              <div class="bp-disclaimer mb-4" role="note">
+                <strong>Catatan penting:</strong> Hasil ini hanya gambaran preferensi belajar
+                berdasarkan pilihanmu saat ini, <strong>bukan diagnosis</strong> atau tes psikologi resmi.
+                Bukti ilmiah bahwa mengajar sesuai satu gaya belajar tertentu bisa meningkatkan nilai
+                masih <strong>lemah</strong>. Kamu bebas memadukan berbagai cara belajar dan memakai tips di atas
+                sebagai ide eksperimen agar belajar terasa lebih nyaman.
+              </div>
+
+              <!-- Aksi ulangi -->
+              <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 pt-3 border-top">
+                <button
+                  type="button"
+                  id="restart-quiz-btn"
+                  class="btn btn-bp-primary"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span>Ulangi kuis</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="back-home-btn"
+                  class="btn btn-bp-outline"
+                >
+                  Kembali ke beranda
+                </button>
+              </div>
+
+              <p class="small bp-muted mt-3 mb-0">
+                Data nama dan email hanya ditampilkan di layar ini selama sesi berlangsung dan tidak disimpan atau dikirim.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer jujur -->
+    <footer class="bp-footer">
+      <div class="container text-center text-sm-start d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+        <p class="mb-0">
+          <strong>BelajarPas</strong> — Kuis Gaya Belajar (Produk Fiktif / Demo Latihan)
+        </p>
+        <p class="mb-0">
+          Tanpa login &bull; Tanpa database &bull; Tidak ada data yang disimpan
+        </p>
+      </div>
+    </footer>
+
+    <!-- Script berurutan: data dulu, lalu logika aplikasi -->
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
